@@ -1,43 +1,315 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lễ Tốt Nghiệp – Đặng Thị Hồng Nhung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Thiệp mời lễ tốt nghiệp – Đặng Thị Hồng Nhung" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ctext y='1em' font-size='96'%3E🎓%3C/text%3E%3C/svg%3E"/>
+  <style>
+    .bg-grad { background: radial-gradient(ellipse at top left,#fbbf24 0%, transparent 55%),
+                        radial-gradient(ellipse at bottom right,#f59e0b 0%, transparent 55%); }
+  </style>
+</head>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+<body class="bg-black text-white antialiased">
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 z-40">
+    <div class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-full shadow-lg px-3 py-2 flex gap-1">
+      <a href="#home" class="px-3 py-1.5 text-sm rounded-full hover:bg-white/10">Trang chủ</a>
+      <a href="#details" class="px-3 py-1.5 text-sm rounded-full hover:bg-white/10">Thông tin</a>
+      <a href="#rsvp" class="px-3 py-1.5 text-sm rounded-full hover:bg-white/10">RSVP</a>
+      <a href="#gallery" class="px-3 py-1.5 text-sm rounded-full hover:bg-white/10">Album</a>
+      <a href="#map" class="px-3 py-1.5 text-sm rounded-full hover:bg-white/10">Bản đồ</a>
+    </div>
+  </div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+  <section id="home" class="relative overflow-hidden min-h-[85vh] flex items-center justify-center">
+    <div class="absolute inset-0 opacity-20 bg-grad"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black"></div>
+    <div class="max-w-5xl mx-auto px-6 text-center pt-28 pb-16 relative z-10">
+      <div class="text-amber-400 tracking-[0.35em] uppercase text-xs mb-3">Lễ Tốt Nghiệp</div>
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">Đặng Thị Hồng Nhung</h1>
+      <p class="mt-4 text-zinc-300 max-w-2xl mx-auto">Khoảnh khắc đánh dấu một hành trình mới bắt đầu</p>
+      <div id="cd" class="mt-10 flex flex-wrap items-center justify-center gap-8"></div>
+      <div class="mt-10 flex items-center justify-center gap-3">
+        <a href="#details" class="px-5 py-3 rounded-full bg-amber-500/90 hover:bg-amber-500 text-black font-semibold shadow">Xem chi tiết</a>
+        <a href="#rsvp" class="px-5 py-3 rounded-full border border-white/20 hover:bg-white/10 font-semibold">Lời chúc
+        
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" class="py-20 bg-gradient-to-b from-black via-zinc-950 to-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs tracking-[0.3em] uppercase text-amber-400 mb-2">Thông tin</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Chi tiết buổi lễ</h2>
+        <p class="text-zinc-300">Rất mong được đón bạn trong ngày đặc biệt này</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="text-2xl">📅</div>
+            <h3 class="text-lg font-semibold">Thời gian</h3>
+          </div>
+          <div class="text-sm text-zinc-300">
+            <div class="font-medium" id="dateFmt"></div>
+            <div class="text-zinc-400" id="timeFmt"></div>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="text-2xl">📍</div>
+            <h3 class="text-lg font-semibold">Địa điểm</h3>
+          </div>
+          <div class="text-sm text-zinc-300">
+            <div class="font-medium">Đại Học Kinh Doanh Và Công Nghệ Hà Nội</div>
+            <div class="text-zinc-400">29A Ngõ 124 Phố Vĩnh Tuy, Thanh Long, Hai Bà Trưng, Hà Nội, Vietnam</div>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="text-2xl">🗓️</div>
+            <h3 class="text-lg font-semibold">Lịch trình</h3>
+          </div>
+          <ul class="space-y-2 text-sm text-zinc-300">
+            <li class="flex items-center gap-3"><span class="text-amber-400 font-semibold w-14">18:30</span><span>Đón khách & chụp ảnh</span></li>
+            <li class="flex items-center gap-3"><span class="text-amber-400 font-semibold w-14">19:00</span><span>Lễ vinh danh & phát bằng</span></li>
+            <li class="flex items-center gap-3"><span class="text-amber-400 font-semibold w-14">20:00</span><span>Tiệc chúc mừng</span></li>
+            <li class="flex items-center gap-3"><span class="text-amber-400 font-semibold w-14">21:30</span><span>After Party</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 p-6 rounded-2xl bg-white/5 border border-white/10">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <div class="text-lg font-semibold mb-1">Dress code</div>
+            <p class="text-sm text-zinc-300">Tông màu đen – vàng kim hoặc trang phục lịch sự.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-full bg-black border border-white/20"></span>
+            <span class="w-9 h-9 rounded-full bg-amber-400"></span>
+            <span class="w-9 h-9 rounded-full bg-zinc-200"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="py-20 bg-black">
+  <div class="max-w-2xl mx-auto px-6">
+    <!-- Tiêu đề -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-xs tracking-[0.3em] uppercase text-amber-400 mb-2">LỜI CHÚC</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-3">Gửi lời chúc đến Nhung 🎓</h2>
+      <p class="text-zinc-300">Viết vài dòng chúc mừng để cùng lưu lại kỷ niệm đáng nhớ nhé!</p>
+    </div>
+
+    <!-- Form lời chúc -->
+    <form id="wishForm" class="grid gap-4" onsubmit="addWish(event)">
+      <input required name="name" placeholder="Họ và tên" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-amber-400" />
+      <textarea required name="message" placeholder="Lời chúc của bạn..." rows="4" class="px-4 py-3 rounded-xl bg-white/5 border border-white/10 outline-none focus:border-amber-400"></textarea>
+      <button type="submit" class="mt-2 px-5 py-3 rounded-xl bg-amber-500 text-black font-semibold hover:bg-amber-400">
+        Gửi lời chúc 💛
+      </button>
+      <p id="wishMsg" class="hidden text-emerald-400 text-sm mt-2">Cảm ơn bạn! Lời chúc của bạn đã được ghi nhận 💌</p>
+    </form>
+
+    <!-- Danh sách lời chúc -->
+    <div id="wishList" class="mt-10 space-y-4">
+      <h3 class="text-xl font-semibold text-amber-400 mb-3 text-center">💬 Lời chúc từ mọi người</h3>
+      <!-- Các lời chúc sẽ được thêm vào đây -->
+    </div>
+  </div>
+</section>
+
+
+  <section id="gallery" class="py-20 bg-gradient-to-b from-black via-zinc-950 to-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs tracking-[0.3em] uppercase text-amber-400 mb-2">Album</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Khoảnh khắc</h2>
+        <p class="text-zinc-300">Một vài tấm hình trong hành trình vừa qua</p>
+      </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+  <button class="group relative overflow-hidden rounded-xl border border-white/10" onclick="openLightbox('assets/images/photo_1.jpg')">
+    <img src="assets/images/photo_1.jpg" alt="gallery" class="aspect-square object-cover w-full h-full group-hover:scale-105 transition"/>
+  </button>
+
+  <button class="group relative overflow-hidden rounded-xl border border-white/10" onclick="openLightbox('assets/images/photo_2.jpg')">
+    <img src="assets/images/photo_2.jpg" alt="gallery" class="aspect-square object-cover w-full h-full group-hover:scale-105 transition"/>
+  </button>
+
+  <button class="group relative overflow-hidden rounded-xl border border-white/10" onclick="openLightbox('assets/images/photo_3.jpg')">
+    <img src="assets/images/photo_3.jpg" alt="gallery" class="aspect-square object-cover w-full h-full group-hover:scale-105 transition"/>
+  </button>
+
+  <button class="group relative overflow-hidden rounded-xl border border-white/10" onclick="openLightbox('assets/images/photo_4.jpg')">
+    <img src="assets/images/photo_4.jpg" alt="gallery" class="aspect-square object-cover w-full h-full group-hover:scale-105 transition"/>
+  </button>
+
+  <button class="group relative overflow-hidden rounded-xl border border-white/10" onclick="openLightbox('assets/images/photo_5.jpg')">
+    <img src="assets/images/photo_5.jpg" alt="gallery" class="aspect-square object-cover w-full h-full group-hover:scale-105 transition"/>
+  </button>
+</div>
+
+    </div>  
+  </section>
+
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center p-6" onclick="closeLightbox()">
+    <img id="lightboxImg" alt="preview" class="max-h-[85vh] max-w-[90vw] object-contain rounded-xl shadow-2xl"/>
+  </div>
+
+  <section id="map" class="py-20 bg-black">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs tracking-[0.3em] uppercase text-amber-400 mb-2">Bản đồ</div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">Hướng dẫn đường đi</h2>
+        <p class="text-zinc-300">Bấm mở bản đồ để chỉ đường nhanh</p>
+      </div>
+     <div class="rounded-2xl overflow-hidden border border-white/10 h-[420px]">
+  <iframe
+    title="map"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4473.830329989883!2d105.8751392!3d20.9998644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135aeaa17c35b81%3A0x79d8becf2f06f8dc!2sHanoi%20University%20of%20Business%20and%20Technology!5e0!3m2!1sen!2svi!4v1700000000000"
+    class="w-full h-full"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</div>
+
+    </div>
+  </section>
+
+  <footer class="py-10 text-center bg-black text-zinc-400">
+    <div class="max-w-6xl mx-auto px-6">
+      <p class="mb-2 text-zinc-300">Cảm ơn bạn đã đồng hành 💛</p>
+      <p class="mt-6 text-xs">© 2025 – Graduation of Đặng Thị Hồng Nhung</p>
+    </div>
+  </footer>
+
+ <script>
+  // =============================
+  // 🎓 1️⃣ ĐẾM NGƯỢC THỜI GIAN
+  // =============================
+  const EVENT_DATE = new Date("2025-10-18T09:00:00");
+
+  function two(n) {
+    return n.toString().padStart(2, "0");
+  }
+
+  function renderCountdown() {
+    const now = new Date();
+    let diff = Math.max(0, EVENT_DATE - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= days * 1000 * 60 * 60 * 24;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff -= hours * 1000 * 60 * 60;
+    const minutes = Math.floor(diff / (1000 * 60));
+    diff -= minutes * 1000 * 60;
+    const seconds = Math.floor(diff / 1000);
+
+    document.getElementById("cd").innerHTML = `
+      <div class="flex flex-col items-center"><div class="text-4xl font-extrabold">${days}</div><div class="text-xs uppercase tracking-widest text-zinc-400">Ngày</div></div>
+      <div class="flex flex-col items-center"><div class="text-4xl font-extrabold">${two(hours)}</div><div class="text-xs uppercase tracking-widest text-zinc-400">Giờ</div></div>
+      <div class="flex flex-col items-center"><div class="text-4xl font-extrabold">${two(minutes)}</div><div class="text-xs uppercase tracking-widest text-zinc-400">Phút</div></div>
+      <div class="flex flex-col items-center"><div class="text-4xl font-extrabold">${two(seconds)}</div><div class="text-xs uppercase tracking-widest text-zinc-400">Giây</div></div>`;
+  }
+
+  setInterval(renderCountdown, 1000);
+  renderCountdown();
+
+  const d = EVENT_DATE.toLocaleDateString("vi-VN", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const t = EVENT_DATE.toLocaleTimeString("vi-VN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  document.getElementById("dateFmt").textContent = d;
+  document.getElementById("timeFmt").textContent = t;
+
+  // =============================
+  // 🖼️ 2️⃣ LIGHTBOX ẢNH
+  // =============================
+  function openLightbox(src) {
+    const lb = document.getElementById("lightbox");
+    const img = document.getElementById("lightboxImg");
+    img.src = src;
+    lb.classList.remove("hidden");
+    lb.classList.add("flex");
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("lightbox");
+    lb.classList.add("hidden");
+    lb.classList.remove("flex");
+  }
+
+  // =============================
+  // 💌 3️⃣ GỬI VÀ HIỂN THỊ LỜI CHÚC
+  // =============================
+
+  // Lấy danh sách lời chúc đã lưu (nếu có)
+  const wishes = JSON.parse(localStorage.getItem("wishes") || "[]");
+
+  // Hàm thêm lời chúc
+  function addWish(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.name.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !message) return;
+
+    // Thêm vào mảng & lưu vào localStorage
+    wishes.push({ name, message });
+    localStorage.setItem("wishes", JSON.stringify(wishes));
+
+    // Cập nhật giao diện
+    renderWishes();
+
+    // Thông báo
+    const msg = document.getElementById("wishMsg");
+    msg.classList.remove("hidden");
+    setTimeout(() => msg.classList.add("hidden"), 2000);
+
+    form.reset();
+  }
+
+  // Hàm hiển thị danh sách lời chúc
+  function renderWishes() {
+    const list = document.getElementById("wishList");
+    const wishesHTML = wishes
+      .map(
+        (w) => `
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <div class="font-semibold text-amber-400">${w.name}</div>
+          <div class="text-zinc-300 mt-1">${w.message}</div>
+        </div>`
+      )
+      .join("");
+
+    list.innerHTML = `
+      <h3 class="text-xl font-semibold text-amber-400 mb-3 text-center">💬 Lời chúc từ mọi người</h3>
+      ${
+        wishesHTML ||
+        '<p class="text-zinc-500 text-center text-sm">Chưa có lời chúc nào, hãy là người đầu tiên nhé! 💫</p>'
+      }
+    `;
+  }
+
+  // Gọi lại khi load trang
+  renderWishes();
+</script>
+
+</body>
 </html>
